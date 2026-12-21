@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerserTrack · Музыка</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101116;color:#fbfaf8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#28233a 0%,transparent 55%)}
+main{width:min(100% - 32px,760px);margin:auto;padding:clamp(48px,12vw,115px) 0}
+.brand{font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;color:#c5f58b;font-weight:750}
+h1{font-size:clamp(2.7rem,10vw,5rem);letter-spacing:-.07em;margin:.1em 0;line-height:1.04}
+p{color:#c6c2d1;margin:.6em 0}
+section{margin-top:42px}
+h2{font-size:1rem;margin:0 0 12px}
+.track{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;background:#1f202a;border:1px solid #3c394a;border-radius:16px}
+button{border:0;border-radius:50%;width:46px;height:46px;background:#c5f58b;color:#161d10;font-size:1rem;font-weight:800;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.name{font-weight:680;overflow-wrap:anywhere}
+time{font-variant-numeric:tabular-nums;color:#e3dded}
+.seek{display:flex;align-items:center;gap:10px;margin:12px 4px 0;color:#c6c2d1;font-size:.8rem}
+input{min-width:0;flex:1;accent-color:#c5f58b}
+.notice{font-size:.9rem;color:#ffc6ab}
+.song+.song{margin-top:16px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{width:auto;height:auto;min-height:40px;padding:8px 14px;border:1px solid #49465a;border-radius:20px;background:#1f202a;color:#fbfaf8;font-size:.88rem}
+.filters button[aria-pressed="true"]{background:#c5f58b;color:#161d10;border-color:#c5f58b}
+.song[hidden],#empty[hidden]{display:none}
+.song:not([hidden]){margin-top:0;margin-bottom:16px}
+.source{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#c5f58b;color:#161d10;text-decoration:none;font-size:1.3rem;font-weight:800}.name small{display:block;color:#c6c2d1;font-weight:400}.channels{margin-top:20px}.channels p{font-size:.8rem;margin:0 0 7px}.channels ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0}.channels a{color:#c5f58b;text-underline-offset:3px;font-size:.9rem}.channels a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.channels{padding:14px 18px;background:#501d29;border:1px solid #a34a58;border-radius:16px}.channels p{color:#ffe0e4;font-weight:750}.channels a{display:inline-block;padding:6px 11px;background:#732d3b;border:1px solid #b75a66;border-radius:10px;color:#fff4f5;font-weight:700;text-decoration:none}.channels a:hover,.channels a:focus-visible{background:#983949;text-decoration:underline}.channels ul{gap:8px}
+.channels{padding:0;background:none;border:0;border-radius:0;margin-top:27px}.channels h2{color:#fbfaf8;font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.15;font-weight:800;margin:0 0 12px}.channels a{display:inline-flex;align-items:center;min-height:44px;background:#792e3c;color:#fff4f5;padding:8px 14px}.channels a:hover,.channels a:focus-visible{background:#a04455}</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Музыкальная страница</div><h1>VerserTrack</h1><nav class="channels" aria-label="каналы на RUTUBE"><h2>каналы на RUTUBE</h2><ul><li><a href="https://rutube.ru/channel/47546485/" target="_blank" rel="noopener noreferrer">Арсинг и Кириллинг</a></li><li><a href="https://rutube.ru/channel/79322577/" target="_blank" rel="noopener noreferrer">Арсинг и LORchik85</a></li><li><a href="https://rutube.ru/channel/80938112/" target="_blank" rel="noopener noreferrer">Арсинг и Sava58</a></li></ul></nav></header>
+<section aria-labelledby="heading">
+<h2 id="heading">Треки</h2>
+<div class="filters" role="group" aria-label="Плейлисты">
+<button type="button" data-filter="all" aria-pressed="true">Все треки</button>
+<button type="button" data-filter="normal" aria-pressed="false">Нормальные</button>
+<button type="button" data-filter="short" aria-pressed="false">Короткие</button>
+<button type="button" data-filter="errors" aria-pressed="false">Ошибки</button>
+</div>
+<p id="empty" role="status" hidden>В этом плейлисте пока нет треков.</p>
+
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: My first decent melody!">▶</button><span class="name">My first decent melody!</span><time>0:52</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: My first decent melody!" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-02.mp3"></audio>
+<noscript><audio controls src="track-02.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal short">
+<div class="track"><button type="button" aria-label="Играть: Коротка мелодия / Short melody">▶</button><span class="name">Коротка мелодия / Short melody</span><time>0:17</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Коротка мелодия / Short melody" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-09.mp3"></audio>
+<noscript><audio controls src="track-09.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: Без_имени.mp3">▶</button><span class="name">Без_имени.mp3</span><time>1:46</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Без_имени.mp3" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-03.mp3"></audio>
+<noscript><audio controls src="track-03.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: Oh no beating">▶</button><span class="name">Oh no beating</span><time>0:39</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Oh no beating" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-04.mp3"></audio>
+<noscript><audio controls src="track-04.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal short">
+<div class="track"><button type="button" aria-label="Играть: Untitled">▶</button><span class="name">Untitled</span><time>0:13</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Untitled" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="sequence-5789341.mp3"></audio>
+<noscript><audio controls src="sequence-5789341.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: Lost system">▶</button><span class="name">Lost system</span><time>1:49</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Lost system" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-05.mp3"></audio>
+<noscript><audio controls src="track-05.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal short">
+<div class="track"><button type="button" aria-label="Играть: ???">▶</button><span class="name">???</span><time>0:10</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: ???" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="sequence-5876296.mp3"></audio>
+<noscript><audio controls src="sequence-5876296.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: Lost system (There is a continuation)">▶</button><span class="name">Lost system (There is a continuation)</span><time>2:11</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Lost system (There is a continuation)" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-06.mp3"></audio>
+<noscript><audio controls src="track-06.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: first Android _ boss (3)">▶</button><span class="name">first Android _ boss (3)</span><time>1:16</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: first Android _ boss (3)" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-07.mp3"></audio>
+<noscript><audio controls src="track-07.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: Без_имени_(1).mp3">▶</button><span class="name">Без_имени_(1).mp3</span><time>1:08</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Без_имени_(1).mp3" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track-08.mp3"></audio>
+<noscript><audio controls src="track-08.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="errors">
+<div class="track"><button type="button" aria-label="Играть: Untitled">▶</button><span class="name">Untitled</span><time>1:55</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Untitled" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="sequence-5384846.mp3"></audio>
+<noscript><audio controls src="sequence-5384846.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="errors">
+<div class="track"><button type="button" aria-label="Играть: Untitled">▶</button><span class="name">Untitled</span><time>0:54</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Untitled" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="sequence-5426916.mp3"></audio>
+<noscript><audio controls src="sequence-5426916.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="errors">
+<div class="track"><button type="button" aria-label="Играть: Untitled">▶</button><span class="name">Untitled</span><time>0:28</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: Untitled" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="sequence-5431779.mp3"></audio>
+<noscript><audio controls src="sequence-5431779.mp3"></audio></noscript>
+</article>
+<article class="song" data-playlist="normal">
+<div class="track"><button type="button" aria-label="Играть: First System in Armbrous">▶</button><span class="name">First System in Armbrous</span><time>1:56</time></div>
+<div class="seek"><span class="elapsed" aria-hidden="true">0:00</span><input type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция в треке: First System in Armbrous" disabled></div>
+<p class="notice" role="status" hidden></p>
+<audio preload="metadata" src="track.mp3"></audio>
+<noscript><audio controls src="track.mp3"></audio></noscript>
+</article>
+</section>
+</main>
+<script>
+const songs = [...document.querySelectorAll('.song')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const empty = document.getElementById('empty');
+for (const filter of filters) filter.addEventListener('click', () => {
+  for (const other of filters) other.setAttribute('aria-pressed', String(other === filter));
+  let count = 0;
+  for (const song of songs) {
+    song.hidden = filter.dataset.filter !== 'all' && !song.dataset.playlist.split(' ').includes(filter.dataset.filter);
+    if (song.hidden) song.querySelector('audio')?.pause();
+    else count++;
+  }
+  empty.hidden = count !== 0;
+});
+for (const song of songs) {
+  const audio = song.querySelector('audio');
+  if (!audio) continue;
+  const play = song.querySelector('button');
+  const seek = song.querySelector('input');
+  const elapsed = song.querySelector('.elapsed');
+  const notice = song.querySelector('.notice');
+  const title = song.querySelector('.name').textContent;
+  function showError() {
+    notice.textContent = 'Не удалось включить трек. Откройте index.html из распакованной папки, не внутри ZIP.';
+    notice.hidden = false;
+  }
+  function updateButton() {
+    const playing = !audio.paused && !audio.ended;
+    play.textContent = playing ? '❚❚' : '▶';
+    play.setAttribute('aria-label', (playing ? 'Пауза' : 'Играть') + ': ' + title);
+  }
+  play.addEventListener('click', async () => {
+    if (!audio.paused && !audio.ended) { audio.pause(); return; }
+    for (const other of songs) if (other !== song) other.querySelector('audio')?.pause();
+    notice.hidden = true;
+    try { if (audio.ended) audio.currentTime = 0; await audio.play(); }
+    catch (e) { if (e.name !== 'AbortError') showError(); }
+  });
+  audio.addEventListener('play', () => {
+    for (const other of songs) if (other !== song) other.querySelector('audio')?.pause();
+    updateButton();
+  });
+  for (const event of ['pause', 'ended']) audio.addEventListener(event, updateButton);
+  audio.addEventListener('error', showError);
+  audio.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(audio.duration)) { seek.max = audio.duration; seek.disabled = false; }
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (!seek.disabled) seek.value = audio.currentTime;
+    const t = Math.floor(audio.currentTime);
+    elapsed.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  });
+  seek.addEventListener('input', () => { if (!seek.disabled) audio.currentTime = Number(seek.value); });
+}
+</script>
+</body>
+</html>
